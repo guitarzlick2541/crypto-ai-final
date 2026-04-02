@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Health Check - Crypto AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }}">
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            color: #e0e0e0;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 800px;
+            margin: 40px auto;
+        }
+        h1 {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 30px;
+        }
+        .status-card {
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .status-badge {
+            display: inline-block;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+        .status-healthy { background: #2ecc71; color: #000; }
+        .status-degraded { background: #e67e22; color: #000; }
+        .status-unhealthy { background: #e74c3c; color: #fff; }
+        .stat-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin-top: 20px;
+        }
+        .stat-item {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 8px;
+            padding: 16px;
+            text-align: center;
+        }
+        .stat-item .value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #00d4ff;
+        }
+        .stat-item .label {
+            font-size: 0.85rem;
+            color: #aaa;
+            margin-top: 4px;
+        }
+        .model-list {
+            list-style: none;
+            padding: 0;
+        }
+        .model-list li {
+            padding: 10px 16px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .model-list li:last-child { border-bottom: none; }
+        .badge-ready { color: #2ecc71; }
+        .badge-missing { color: #e74c3c; }
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #00d4ff;
+            text-decoration: none;
+        }
+        .back-link:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="/" class="back-link">← Back to Dashboard</a>
+        <h1>🩺 System Health Check</h1>
+
+        <div class="status-card">
+            <span class="status-badge
+                {% if health.status == 'healthy' %}status-healthy
+                {% elif health.status == 'degraded' %}status-degraded
+                {% else %}status-unhealthy{% endif %}">
+                {{ health.status | upper }}
+            </span>
+
+            <div class="stat-grid">
+                <div class="stat-item">
+                    <div class="value">{{ health.total_models }}</div>
+                    <div class="label">Total Models</div>
+                </div>
+                <div class="stat-item">
+                    <div class="value">{{ health.ready_models }}</div>
+                    <div class="label">Ready</div>
+                </div>
+                <div class="stat-item">
+                    <div class="value">{{ health.models_missing_scaler }}</div>
+                    <div class="label">Missing Scaler</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="status-card">
+            <h2>📋 Available Models</h2>
+            <ul class="model-list">
+                {% for model in health.available_models %}
+                <li>
+                    <span>{{ model.model_type }} — {{ model.coin }} ({{ model.timeframe }})</span>
+                    {% if model.has_scaler %}
+                        <span class="badge-ready">✅ Ready</span>
+                    {% else %}
+                        <span class="badge-missing">❌ Missing Scaler</span>
+                    {% endif %}
+                </li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+</body>
+</html>

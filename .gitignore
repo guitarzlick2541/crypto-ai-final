@@ -1,0 +1,30 @@
+# Python & Virtual Environments
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.venv/
+env/
+.env
+
+# Data Files (Exclude large datasets)
+data/raw/
+data/processed/
+*.csv
+!experiments/evaluation_report.csv
+!experiments/experiment_log.csv
+!experiments/dual_model_results.csv
+
+# Models (Exclude large binary files)
+models/*.h5
+models/*.keras
+models/*.save
+models/*.pkl
+
+# IDE Settings
+.vscode/
+.idea/
+
+# System Files
+.DS_Store
+Thumbs.db
